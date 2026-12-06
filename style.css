@@ -604,6 +604,10 @@ input[type="password"],
 input[type="number"], 
 input[type="url"],
 input[type="color"],
+input[type="date"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
 input[type="datetime-local"] {
   padding: 1em;
   border-radius: .4em;
@@ -668,15 +672,19 @@ input[type="range"]:focus-visible {
   outline-offset: 2px;
 }
 
-input[type="datetime-local"]::-webkit-datetime-edit,
-input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper,
-input[type="datetime-local"]::-webkit-datetime-edit-text,
-input[type="datetime-local"]::-webkit-datetime-edit-month-field,
-input[type="datetime-local"]::-webkit-datetime-edit-day-field,
-input[type="datetime-local"]::-webkit-datetime-edit-year-field,
-input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
-input[type="datetime-local"]::-webkit-datetime-edit-minute-field,
-input[type="datetime-local"]::-webkit-datetime-edit-ampm-field {
+/* Only date/time inputs expose these pseudo-elements, so no type qualifier is needed. */
+input::-webkit-datetime-edit,
+input::-webkit-datetime-edit-fields-wrapper,
+input::-webkit-datetime-edit-text,
+input::-webkit-datetime-edit-year-field,
+input::-webkit-datetime-edit-month-field,
+input::-webkit-datetime-edit-week-field,
+input::-webkit-datetime-edit-day-field,
+input::-webkit-datetime-edit-hour-field,
+input::-webkit-datetime-edit-minute-field,
+input::-webkit-datetime-edit-second-field,
+input::-webkit-datetime-edit-millisecond-field,
+input::-webkit-datetime-edit-ampm-field {
   color: var(--input-fg-color);
 }
 
