@@ -1,6 +1,6 @@
 /** https://github.com/jamesread/femtocrank **/
 
-@layer components, karma; 
+@layer components, karma;
 
 @layer components {
 :root {
@@ -172,7 +172,7 @@ body {
   color: var(--text-color);
 }
 
-a, a:visited { 
+a, a:visited {
   color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -213,7 +213,7 @@ section {
   &.small {
     max-width: 320px;
     border-radius: .8em;
-  } 
+  }
 }
 
 section.small form {
@@ -598,10 +598,10 @@ textarea[readonly] {
   font-style: italic;
 }
 
-input[type="text"], 
-input[type="email"], 
-input[type="password"], 
-input[type="number"], 
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
 input[type="url"],
 input[type="color"],
 input[type="date"],
@@ -927,8 +927,21 @@ label:has(input:checked:focus-visible) {
   margin-bottom: 0;
 }
 
+/*
+ * Multi-column section layout. Sections keep their own height instead of
+ * stretching to match a taller neighbour, and where the browser supports
+ * native masonry (display: grid-lanes; Safari 26.4+ at the time of writing)
+ * they pack up into the gaps. No JavaScript; other browsers keep the grid.
+ */
 .gc-xl {
-  grid-template-columns: repeat(auto-fit,minmax(500px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
+  align-items: start;
+}
+
+@supports (display: grid-lanes) {
+  .grid.gc-xl {
+    display: grid-lanes;
+  }
 }
 
 .stat-display {
@@ -964,11 +977,43 @@ table {
   width: 100%;
 }
 
+/*
+ * Bordered tables are framed like other inset panels (pre, inputs): a flat
+ * 1px border and rounded corners, with a header row tinted like a section
+ * header. Separate borders are needed for the radius to apply; corner cells
+ * are rounded instead of clipping with overflow, which would cut off
+ * dropdown menus in action cells.
+ */
 table.bordered {
   border: 1px solid var(--border-color);
   border-radius: .4em;
-  border-collapse: collapse;
-  box-shadow: 0 .1em .1em var(--shadow-color);
+  border-collapse: separate;
+  border-spacing: 0;
+
+  & thead th {
+    background-color: var(--section-header-bg-color);
+  }
+
+  & > :first-child > tr:first-child > :first-child {
+    border-top-left-radius: calc(.4em - 1px);
+  }
+
+  & > :first-child > tr:first-child > :last-child {
+    border-top-right-radius: calc(.4em - 1px);
+  }
+
+  & > :last-child > tr:last-child > :first-child {
+    border-bottom-left-radius: calc(.4em - 1px);
+  }
+
+  & > :last-child > tr:last-child > :last-child {
+    border-bottom-right-radius: calc(.4em - 1px);
+  }
+
+  /* The frame already draws the bottom edge. */
+  & > :last-child > tr:last-child > :is(td, th) {
+    border-bottom: 0;
+  }
 }
 
 table, th, td {
@@ -1471,7 +1516,7 @@ aside {
   z-index: 2; /* So the sidebar box-shadow is above the main content */
 }
 
-aside.stuck { 
+aside.stuck {
   position: static;
   height: auto; /* flex element */
 }
@@ -1525,7 +1570,7 @@ footer span {
   border-radius: .5em;
   background-color: var(--footer-chip-bg-color);
   display: inline-block;
-  margin-right: 1em;
+  margin: .25em 1em .25em 0;
   color: var(--text-color);
 }
 
