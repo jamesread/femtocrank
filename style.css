@@ -1,6 +1,6 @@
 /** https://github.com/jamesread/femtocrank **/
 
-@layer components, karma; 
+@layer components, karma;
 
 @layer components {
 :root {
@@ -172,7 +172,7 @@ body {
   color: var(--text-color);
 }
 
-a, a:visited { 
+a, a:visited {
   color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -213,7 +213,7 @@ section {
   &.small {
     max-width: 320px;
     border-radius: .8em;
-  } 
+  }
 }
 
 section.small form {
@@ -598,10 +598,10 @@ textarea[readonly] {
   font-style: italic;
 }
 
-input[type="text"], 
-input[type="email"], 
-input[type="password"], 
-input[type="number"], 
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
 input[type="url"],
 input[type="color"],
 input[type="date"],
@@ -1471,7 +1471,7 @@ aside {
   z-index: 2; /* So the sidebar box-shadow is above the main content */
 }
 
-aside.stuck { 
+aside.stuck {
   position: static;
   height: auto; /* flex element */
 }
