@@ -934,7 +934,7 @@ label:has(input:checked:focus-visible) {
  * they pack up into the gaps. No JavaScript; other browsers keep the grid.
  */
 .gc-xl {
-  grid-template-columns: repeat(auto-fit,minmax(500px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
   align-items: start;
 }
 
