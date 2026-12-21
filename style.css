@@ -964,11 +964,43 @@ table {
   width: 100%;
 }
 
+/*
+ * Bordered tables are framed like other inset panels (pre, inputs): a flat
+ * 1px border and rounded corners, with a header row tinted like a section
+ * header. Separate borders are needed for the radius to apply; corner cells
+ * are rounded instead of clipping with overflow, which would cut off
+ * dropdown menus in action cells.
+ */
 table.bordered {
   border: 1px solid var(--border-color);
   border-radius: .4em;
-  border-collapse: collapse;
-  box-shadow: 0 .1em .1em var(--shadow-color);
+  border-collapse: separate;
+  border-spacing: 0;
+
+  & thead th {
+    background-color: var(--section-header-bg-color);
+  }
+
+  & > :first-child > tr:first-child > :first-child {
+    border-top-left-radius: calc(.4em - 1px);
+  }
+
+  & > :first-child > tr:first-child > :last-child {
+    border-top-right-radius: calc(.4em - 1px);
+  }
+
+  & > :last-child > tr:last-child > :first-child {
+    border-bottom-left-radius: calc(.4em - 1px);
+  }
+
+  & > :last-child > tr:last-child > :last-child {
+    border-bottom-right-radius: calc(.4em - 1px);
+  }
+
+  /* The frame already draws the bottom edge. */
+  & > :last-child > tr:last-child > :is(td, th) {
+    border-bottom: 0;
+  }
 }
 
 table, th, td {
