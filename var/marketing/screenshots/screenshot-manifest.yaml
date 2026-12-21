@@ -50,6 +50,14 @@ screenshots:
     width: 1280
     height: 800
     theme: "light"
+  - name: "color-scheme"
+    title: "Color scheme"
+    description: "Every theme colour is a CSS custom property, shown here as labelled swatches grouped by purpose, such as status colours, buttons and surfaces. Override a variable to retheme an app without touching the rest of the stylesheet."
+    url: "https://raw.githubusercontent.com/jamesread/femtocrank/main/var/marketing/screenshots/color-scheme.png"
+    file: "color-scheme.png"
+    width: 1280
+    height: 1100
+    theme: "light"
   - name: "home-dark"
     title: "Dark mode"
     description: "The same demo page in dark mode. FemtoCrank follows the system colour scheme automatically, keeping the same accessible contrast in both themes."
@@ -65,4 +73,12 @@ screenshots:
     file: "forms-dark.png"
     width: 1280
     height: 800
+    theme: "dark"
+  - name: "color-scheme-dark"
+    title: "Color scheme in dark mode"
+    description: "The same colour variables in dark mode, where dark.css redefines them so every component switches together."
+    url: "https://raw.githubusercontent.com/jamesread/femtocrank/main/var/marketing/screenshots/color-scheme-dark.png"
+    file: "color-scheme-dark.png"
+    width: 1280
+    height: 1100
     theme: "dark"

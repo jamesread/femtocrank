@@ -88,9 +88,19 @@ The pages in [`tests/`](tests/) show every component with the markup it expects,
 
 ## Color scheme
 
-![Color scheme](colors.png)
+### Light mode
 
-The page background is `#dee3e7`; the [blog post](https://blog.jread.com/posts/why-do-i-use-dee3e7/) explains why the same colours are used everywhere. [`tests/color-scheme.html`](tests/color-scheme.html) shows the colour variables, and [`tests/contrast.html`](tests/contrast.html) shows text and background pairs side by side for checking contrast.
+![Color scheme](var/marketing/screenshots/color-scheme.png)
+
+Every theme colour is a CSS custom property, shown here as labelled swatches grouped by purpose, such as status colours, buttons and surfaces. Override a variable to retheme an app without touching the rest of the stylesheet.
+
+### Dark mode
+
+![Color scheme in dark mode](var/marketing/screenshots/color-scheme-dark.png)
+
+The same colour variables in dark mode, where dark.css redefines them so every component switches together.
+
+The page background is `#dee3e7`; the [blog post](https://blog.jread.com/posts/why-do-i-use-dee3e7/) explains why the same colours are used everywhere. Open [`tests/color-scheme.html`](tests/color-scheme.html) to see every variable, and [`tests/contrast.html`](tests/contrast.html) to check text and background pairs side by side.
 
 ## Development
 
