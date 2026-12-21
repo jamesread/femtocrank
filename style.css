@@ -1525,7 +1525,7 @@ footer span {
   border-radius: .5em;
   background-color: var(--footer-chip-bg-color);
   display: inline-block;
-  margin-right: 1em;
+  margin: .25em 1em .25em 0;
   color: var(--text-color);
 }
 
