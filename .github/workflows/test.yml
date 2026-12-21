@@ -22,4 +22,6 @@ jobs:
       - name: Install dependencies
         run: npm clean-install
       - name: Lint
-        run: npm run lint
+        run: make lint
+      - name: Test
+        run: make test

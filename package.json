@@ -8,14 +8,13 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "lint:css": "stylelint \"**/*.css\"",
-    "lint:html": "html-validate --config html-validate.config.mjs \"index.html\" \"tests/**/*.html\"",
-    "lint": "npm run lint:css && npm run lint:html && npm test"
+    "lint:html": "html-validate --config html-validate.config.mjs \"index.html\" \"tests/**/*.html\""
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jamesread/femtocrank.git"
   },
-  "author": "",
+  "author": "James Read",
   "license": "AGPL-3.0",
   "bugs": {
     "url": "https://github.com/jamesread/femtocrank/issues"
