@@ -927,8 +927,21 @@ label:has(input:checked:focus-visible) {
   margin-bottom: 0;
 }
 
+/*
+ * Multi-column section layout. Sections keep their own height instead of
+ * stretching to match a taller neighbour, and where the browser supports
+ * native masonry (display: grid-lanes; Safari 26.4+ at the time of writing)
+ * they pack up into the gaps. No JavaScript; other browsers keep the grid.
+ */
 .gc-xl {
   grid-template-columns: repeat(auto-fit,minmax(500px,1fr));
+  align-items: start;
+}
+
+@supports (display: grid-lanes) {
+  .grid.gc-xl {
+    display: grid-lanes;
+  }
 }
 
 .stat-display {
