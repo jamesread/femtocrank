@@ -1,17 +1,19 @@
 <div align = "center">
-  <img alt = "project logo" src = "logo.png" width = "128" />
+  <img alt = "project logo" src = "logo.svg" width = "128" />
   <h1>FemtoCrank</h1>
 
-  CSS theme for high accessibility and zero dependencies
+  A simple CSS theme with **high accessibility** and **zero dependencies**.
 
-  [![Maturity Badge](https://img.shields.io/badge/maturity-Production-brightgreen)](#none)
-  [![Discord](https://img.shields.io/discord/846737624960860180?label=Discord%20Server)](https://discord.gg/jhYWWpNJ3v)
+[![Maturity Badge](https://img.shields.io/badge/maturity-Production-brightgreen)](#none)
+[![Discord](https://img.shields.io/discord/846737624960860180?label=Discord%20Server)](https://discord.gg/jhYWWpNJ3v)
+[![npm](https://img.shields.io/npm/v/femtocrank)](https://www.npmjs.com/package/femtocrank)
+[![License](https://img.shields.io/npm/l/femtocrank)](LICENSE)
 
 </div>
 
 Add `style.css` to a page and semantic HTML (headers, navigation, sections, forms, tables and dialogs) gets an accessible, high-contrast look, with a few utility classes for layouts. Add `dark.css` as well to follow the system dark mode. No JavaScript framework or build step needed.
 
-* **NPM:** https://www.npmjs.com/package/femtocrank
+* **npm:** [femtocrank](https://www.npmjs.com/package/femtocrank)
 * **Blog post:** [Why do I use the same colors for everything?](https://blog.jread.com/posts/why-do-i-use-dee3e7/)
 
 ## Screenshots
@@ -67,6 +69,41 @@ Form controls in dark mode, with focus rings and borders that stay clearly visib
 Screenshots use fictional test data and are regenerated with `make screenshots`
 (see [`var/marketing/screenshots`](var/marketing/screenshots/README.md)).
 
-## Color Scheme
+## Getting started
 
-![Color Scheme](colors.png)
+Install from npm:
+
+```bash
+npm install femtocrank
+```
+
+Then link the stylesheets in your page's `<head>`. `dark.css` is optional; leave it out for a light-only theme.
+
+```html
+<link rel = "stylesheet" href = "node_modules/femtocrank/style.css" />
+<link rel = "stylesheet" href = "node_modules/femtocrank/dark.css" />
+```
+
+The pages in [`tests/`](tests/) show every component with the markup it expects, and [`index.html`](index.html) is the demo page shown above.
+
+## Color scheme
+
+![Color scheme](colors.png)
+
+The page background is `#dee3e7`; the [blog post](https://blog.jread.com/posts/why-do-i-use-dee3e7/) explains why the same colours are used everywhere. [`tests/color-scheme.html`](tests/color-scheme.html) shows the colour variables, and [`tests/contrast.html`](tests/contrast.html) shows text and background pairs side by side for checking contrast.
+
+## Development
+
+You need Node.js and `make`.
+
+```bash
+make lint          # stylelint and html-validate
+make test          # unit tests (make tests also works)
+make screenshots   # regenerate the README screenshots (needs repo-helper)
+```
+
+CI runs `make lint` and `make test` on pushes to `main` and `next` and on pull requests. Install [pre-commit](https://pre-commit.com/) and run `pre-commit install` to run the same checks, plus a conventional commit message check, before each commit. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
+
+## License
+
+FemtoCrank is licensed under the [GNU Affero General Public License v3.0](LICENSE).
