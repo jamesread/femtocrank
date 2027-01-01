@@ -34,7 +34,8 @@
   --disabled-text-color: #aaa;
 
   --input-bg-color: #4e4e4e;
-  --input-fg-color: var(--text-color);
+  --input-fg-color: #fff;
+  --input-placeholder-color: #c0c0c0;
   --control-option-bg-color: var(--section-bg-color);
   --control-hover-bg-color: var(--hover-background-color);
   --control-checked-bg: color-mix(in srgb, #8fb59a 30%, var(--section-bg-color));

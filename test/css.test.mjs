@@ -336,3 +336,10 @@ test('placeholders use the placeholder token at full opacity', () => {
 test('disabled placeholders match disabled text', () => {
 	assert.match(readRepoFile('style.css'), /input:disabled::placeholder, input\[readonly\]::placeholder, textarea:disabled::placeholder\s*\{\s*color: var\(--disabled-text-color\);/);
 });
+
+for (const [theme, tokens] of THEMES) {
+	test(`${theme} theme placeholders are distinguishable from typed text`, () => {
+		const ratio = contrast(resolveColor(tokens.get('--input-fg-color'), tokens), resolveColor(tokens.get('--input-placeholder-color'), tokens));
+		assert.ok(ratio >= 1.5, `typed text too close to placeholder (${ratio.toFixed(2)})`);
+	});
+}
