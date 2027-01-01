@@ -317,7 +317,6 @@ const AA_PAIRS = [
 	['--nav-grid-indicator-fg', '--nav-grid-indicator-bg'],
 	['--input-fg-color', '--input-bg-color'],
 	['--input-placeholder-color', '--input-bg-color'],
-	['--input-placeholder-color', '--disabled-background-color'],
 ];
 
 for (const [theme, tokens] of THEMES) {
@@ -332,4 +331,8 @@ for (const [theme, tokens] of THEMES) {
 
 test('placeholders use the placeholder token at full opacity', () => {
 	assert.match(readRepoFile('style.css'), /::placeholder\s*\{\s*color: var\(--input-placeholder-color\);\s*opacity: 1;/);
+});
+
+test('disabled placeholders match disabled text', () => {
+	assert.match(readRepoFile('style.css'), /input:disabled::placeholder, input\[readonly\]::placeholder, textarea:disabled::placeholder\s*\{\s*color: var\(--disabled-text-color\);/);
 });
