@@ -290,3 +290,56 @@ test('dark theme text meets AA on karma warning tint background', () => {
 	const ratio = contrast(text, bg);
 	assert.ok(ratio >= 4.5, `dark --karma-warning-tint with --text-color below AA (${ratio.toFixed(2)})`);
 });
+
+/** Resolve a token to hex, following var() and two-colour color-mix() in the dark theme. */
+function resolveColor(value, tokens) {
+	const ref = value.match(/^var\((--[a-z0-9-]+)\)$/);
+	if (ref) {
+		return resolveColor(tokens.get(ref[1]), tokens);
+	}
+	const mix = value.match(/^color-mix\(in srgb, (.+?) (\d+)%, (.+)\)$/);
+	if (mix) {
+		return mixHex(resolveColor(mix[1], tokens), resolveColor(mix[3], tokens), Number(mix[2]));
+	}
+	return parseColor(value);
+}
+
+const THEMES = [
+	['light', LIGHT],
+	['dark', new Map([...LIGHT, ...DARK])],
+];
+
+const AA_PAIRS = [
+	...[...KARMA_WASH_TOKENS, ...KARMA_TINT_TOKENS].map(([token]) => ['--text-color', token]),
+	['--control-checked-fg', '--control-checked-bg'],
+	['--control-checked-fg', '--control-checked-hover-bg'],
+	['--disabled-text-color', '--disabled-background-color'],
+	['--nav-grid-indicator-fg', '--nav-grid-indicator-bg'],
+	['--input-fg-color', '--input-bg-color'],
+	['--input-placeholder-color', '--input-bg-color'],
+];
+
+for (const [theme, tokens] of THEMES) {
+	for (const [fg, bg] of AA_PAIRS) {
+		test(`${theme} theme ${fg} meets AA on ${bg}`, () => {
+			assert.ok(tokens.has(fg), `missing ${fg}`);
+			const ratio = contrast(resolveColor(tokens.get(fg), tokens), resolveColor(tokens.get(bg), tokens));
+			assert.ok(ratio >= 4.5, `below AA (${ratio.toFixed(2)})`);
+		});
+	}
+}
+
+test('placeholders use the placeholder token at full opacity', () => {
+	assert.match(readRepoFile('style.css'), /::placeholder\s*\{\s*color: var\(--input-placeholder-color\);\s*opacity: 1;/);
+});
+
+test('disabled placeholders match disabled text', () => {
+	assert.match(readRepoFile('style.css'), /input:disabled::placeholder, input\[readonly\]::placeholder, textarea:disabled::placeholder\s*\{\s*color: var\(--disabled-text-color\);/);
+});
+
+for (const [theme, tokens] of THEMES) {
+	test(`${theme} theme placeholders are distinguishable from typed text`, () => {
+		const ratio = contrast(resolveColor(tokens.get('--input-fg-color'), tokens), resolveColor(tokens.get('--input-placeholder-color'), tokens));
+		assert.ok(ratio >= 1.5, `typed text too close to placeholder (${ratio.toFixed(2)})`);
+	});
+}
